@@ -79,7 +79,8 @@ export const portfolioData = {
      * Add your real profile URLs when ready. Leave as "" to avoid broken links.
      */
     socials: {
-      github: '',
+     github: 'https://github.com/chhamsarun',
+
       linkedin: '',
     },
   },
