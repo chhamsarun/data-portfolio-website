@@ -81,7 +81,8 @@ export const portfolioData = {
     socials: {
      github: 'https://github.com/chhamsarun',
 
-      linkedin: '',
+          linkedin: 'https://www.linkedin.com/in/chham-sarun',
+
     },
   },
 
