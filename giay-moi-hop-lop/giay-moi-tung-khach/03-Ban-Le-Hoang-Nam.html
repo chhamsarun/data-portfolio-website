@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mẫu Giấy Mời Họp Lớp - Bạn Lê Hoàng Nam</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", "Segoe UI", Georgia, serif;
+      background: #f3efe6;
+      color: #2c241e;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .invitation-page {
+      width: 100%;
+      min-height: 268mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .invitation-page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .card {
+      width: 180mm;
+      min-height: 248mm;
+      background: linear-gradient(180deg, #fffdf8 0%, #fcf6e9 100%);
+      border: 2px solid #9c7238;
+      padding: 10mm;
+      position: relative;
+      box-shadow: 0 12px 32px rgba(60, 40, 15, 0.12);
+    }
+
+    .card-inner {
+      border: 1px solid #c9a362;
+      padding: 12mm 14mm;
+      min-height: 226mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-color: #8b1e24;
+      border-style: solid;
+    }
+    .corner.tl { top: 6px; left: 6px; border-width: 2px 0 0 2px; }
+    .corner.tr { top: 6px; right: 6px; border-width: 2px 2px 0 0; }
+    .corner.bl { bottom: 6px; left: 6px; border-width: 0 0 2px 2px; }
+    .corner.br { bottom: 6px; right: 6px; border-width: 0 2px 2px 0; }
+
+    .header {
+      text-align: center;
+      border-bottom: 1px solid #d9be8b;
+      padding-bottom: 8mm;
+    }
+
+    .school-badge {
+      display: inline-block;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 10.5pt;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #8b1e24;
+      margin-bottom: 4mm;
+    }
+
+    .title {
+      font-size: 28pt;
+      font-weight: 700;
+      color: #8b1e24;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 2.5mm;
+    }
+
+    .subtitle {
+      font-size: 14pt;
+      font-style: italic;
+      color: #6b4f28;
+    }
+
+    .guest-box {
+      margin: 8mm 0 6mm;
+      padding: 6mm 8mm;
+      background: #faf1de;
+      border-left: 4px solid #8b1e24;
+      border-right: 4px solid #8b1e24;
+      text-align: center;
+    }
+
+    .guest-salutation {
+      font-size: 13pt;
+      color: #5c462b;
+      margin-bottom: 2mm;
+    }
+
+    .guest-name {
+      font-size: 21pt;
+      font-weight: 700;
+      color: #7c181e;
+      letter-spacing: 0.4px;
+    }
+
+    .guest-role {
+      font-size: 11.5pt;
+      font-style: italic;
+      color: #6b5335;
+      margin-top: 1.5mm;
+    }
+
+    .message {
+      font-size: 12.5pt;
+      line-height: 1.7;
+      text-align: justify;
+      color: #2f261f;
+      margin-bottom: 7mm;
+    }
+
+    .details-box {
+      border: 1px dashed #b99150;
+      background: rgba(255, 255, 255, 0.72);
+      padding: 6mm 8mm;
+      margin-bottom: 7mm;
+    }
+
+    .details-title {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 11pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #8b1e24;
+      text-align: center;
+      margin-bottom: 4mm;
+    }
+
+    .detail-row {
+      display: flex;
+      gap: 8px;
+      font-size: 12pt;
+      line-height: 1.65;
+      margin-bottom: 2mm;
+    }
+
+    .detail-label {
+      width: 34mm;
+      font-weight: 700;
+      color: #5a4225;
+      flex-shrink: 0;
+    }
+
+    .detail-value {
+      color: #241d17;
+    }
+
+    .program {
+      font-size: 11.5pt;
+      line-height: 1.6;
+      color: #463829;
+      margin-bottom: 8mm;
+    }
+
+    .program strong {
+      color: #7c181e;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid #d9be8b;
+      padding-top: 6mm;
+      font-size: 11pt;
+    }
+
+    .rsvp {
+      line-height: 1.55;
+      color: #4f4030;
+    }
+
+    .signature {
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .signature-date {
+      font-style: italic;
+      color: #5c462b;
+      margin-bottom: 2mm;
+    }
+
+    .signature-org {
+      font-weight: 700;
+      color: #8b1e24;
+      text-transform: uppercase;
+      font-size: 10.5pt;
+      letter-spacing: 0.5px;
+    }
+
+    .card-code {
+      margin-top: 3mm;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 9pt;
+      color: #8a7356;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .invitation-page {
+        padding: 0;
+        min-height: auto;
+      }
+      .card {
+        box-shadow: none;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="invitation-page">
+    <article class="card">
+      <div class="card-inner">
+        <span class="corner tl"></span>
+        <span class="corner tr"></span>
+        <span class="corner bl"></span>
+        <span class="corner br"></span>
+
+        <div>
+          <header class="header">
+            <div class="school-badge">Trường THPT Nguyễn Du • Lớp 12A1 (Khóa 2013 – 2016)</div>
+            <h1 class="title">Giấy Mời Họp Lớp</h1>
+            <div class="subtitle">Kỷ niệm 10 năm ngày ra trường &amp; Hội ngộ Tri ân</div>
+          </header>
+
+          <div class="guest-box">
+            <div class="guest-salutation">Thân mời</div>
+            <div class="guest-name">Bạn Lê Hoàng Nam</div>
+            <div class="guest-role">Lớp trưởng</div>
+          </div>
+
+          <p class="message">
+            Mười năm trôi qua kể từ ngày chia tay mái trường thân yêu, mỗi người đều đã có những hành trình riêng.
+            Nhân dịp kỷ niệm 10 năm ngày ra trường, Tập thể lớp <strong>12A1 (Niên khóa 2013 – 2016)</strong>
+            trân trọng kính mời bạn sắp xếp thời gian quý báu đến tham dự buổi họp lớp thân mật.
+            Sự hiện diện của bạn là niềm vinh hạnh lớn, góp phần gắn kết tình thầy trò, tình bạn bè mãi bền chặt.
+          </p>
+
+          <div class="details-box">
+            <div class="details-title">Thông tin buổi họp mặt</div>
+            <div class="detail-row">
+              <div class="detail-label">Thời gian:</div>
+              <div class="detail-value"><strong>09:30 – 14:00, Chủ nhật, ngày 20/12/2026</strong></div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Địa điểm:</div>
+              <div class="detail-value">Nhà hàng Hương Việt – Tầng 2, Sảnh Hoa Phượng<br />Số 128 Đường Lê Lợi, Quận 1, TP. Hồ Chí Minh</div>
+            </div>
+            <div class="detail-row">
+              <div class="detail-label">Trang phục:</div>
+              <div class="detail-value">Lịch sự, thoải mái (khuyến khích tông màu Trắng / Be)</div>
+            </div>
+          </div>
+
+          <div class="program">
+            <strong>Nội dung chương trình:</strong> 09:30 Đón khách &amp; chụp ảnh lưu niệm • 10:15 Ôn lại kỷ niệm &amp; tri ân Thầy Cô • 11:30 Khai tiệc thân mật • 13:00 Giao lưu văn nghệ &amp; trao quà lưu niệm.
+          </div>
+        </div>
+
+        <footer class="footer">
+          <div class="rsvp">
+            <strong>Xác nhận tham dự (trước 15/12/2026):</strong><br />
+            Bạn Lê Hoàng Nam (Trưởng ban liên lạc): 0987 654 303<br />
+            Bạn Phạm Thu Hà (Đón tiếp): 0987 654 304
+            <div class="card-code">Mã thiệp mời: #12A1-03</div>
+          </div>
+          <div class="signature">
+            <div class="signature-date">TP. Hồ Chí Minh, ngày 05 tháng 12 năm 2026</div>
+            <div class="signature-org">TM. Ban Liên Lạc Lớp 12A1</div>
+            <div style="margin-top: 6mm; font-weight: 700; color: #5c462b;">Lê Hoàng Nam</div>
+          </div>
+        </footer>
+      </div>
+    </article>
+  </section>
+</body>
+</html>
