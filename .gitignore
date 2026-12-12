@@ -1,0 +1,5 @@
+﻿node_modules/
+dist/
+giay-moi-hop-lop/
+.env
+.env.*
